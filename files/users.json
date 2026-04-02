@@ -1,0 +1,12 @@
+[
+  {
+    "id": "admin-001",
+    "username": "admin",
+    "fullname": "Team Admin",
+    "role": "Team Lead",
+    "bio": "Deus Machina founding member and team administrator.",
+    "passwordHash": "deusadmin",
+    "inviteCode": "DEUS-2025",
+    "createdAt": "2025-01-01"
+  }
+]

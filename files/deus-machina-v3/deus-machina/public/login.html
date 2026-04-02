@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGN IN // DEUS MACHINA</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--g:#D4A017;--gb:#F5C842;--gd:#8B6914;--fd:'Orbitron',monospace;--fm:'Share Tech Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{background:#000;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;}
+#bgc{position:fixed;inset:0;z-index:0;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.035) 2px,rgba(0,0,0,.035) 4px);}
+.ht{position:fixed;top:0;left:0;right:0;height:38px;z-index:10;pointer-events:none;background:rgba(0,0,0,.8);border-bottom:1px solid rgba(212,160,23,.18);display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.hb2{font-family:var(--fd);font-size:.58rem;font-weight:700;color:var(--gb);letter-spacing:.28em;}
+.hr{display:flex;gap:20px;align-items:center;}
+.hs{font-family:var(--fm);font-size:.56rem;color:rgba(212,160,23,.4);letter-spacing:.14em;}
+.hdot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;margin-right:5px;animation:pl 2s infinite;}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.3}}
+.hbot{position:fixed;bottom:0;left:0;right:0;height:30px;z-index:10;pointer-events:none;background:rgba(0,0,0,.75);border-top:1px solid rgba(212,160,23,.1);display:flex;align-items:center;padding:0 24px;gap:28px;}
+.hbit{font-family:var(--fm);font-size:.54rem;color:rgba(212,160,23,.38);letter-spacing:.13em;}
+.crn{position:fixed;width:44px;height:44px;border-color:rgba(212,160,23,.32);border-style:solid;pointer-events:none;z-index:10;}
+.crn.tl{top:48px;left:14px;border-width:2px 0 0 2px;}.crn.tr{top:48px;right:14px;border-width:2px 2px 0 0;}
+.crn.bl{bottom:40px;left:14px;border-width:0 0 2px 2px;}.crn.br{bottom:40px;right:14px;border-width:0 2px 2px 0;}
+.cw{position:relative;z-index:20;width:min(410px,94vw);animation:ci .65s cubic-bezier(.16,1,.3,1) both;}
+@keyframes ci{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.card{background:rgba(4,4,7,.93);backdrop-filter:blur(28px);border:1px solid rgba(212,160,23,.28);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gb),transparent);}
+.beam{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,160,23,.45),transparent);animation:bm 4s ease-in-out infinite;pointer-events:none;}
+@keyframes bm{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+.ic{position:absolute;width:11px;height:11px;border-color:rgba(212,160,23,.55);border-style:solid;}
+.ic.tl{top:6px;left:6px;border-width:1px 0 0 1px;}.ic.tr{top:6px;right:6px;border-width:1px 1px 0 0;}
+.ic.bl{bottom:6px;left:6px;border-width:0 0 1px 1px;}.ic.br{bottom:6px;right:6px;border-width:0 1px 1px 0;}
+.ch{padding:1.9rem 2.2rem 1.3rem;text-align:center;border-bottom:1px solid rgba(212,160,23,.1);}
+.lrw{width:72px;height:72px;margin:0 auto .9rem;position:relative;}
+.lrw img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 13px rgba(212,160,23,.8));border-radius:50%;}
+.ring{position:absolute;inset:-9px;border:1px solid rgba(212,160,23,.2);border-radius:50%;animation:sp 9s linear infinite;}
+.ring::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:6px;height:6px;background:var(--gb);border-radius:50%;box-shadow:0 0 10px var(--gb);}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ct{font-family:var(--fd);font-size:1.5rem;font-weight:900;color:var(--gb);letter-spacing:.16em;text-shadow:0 0 22px rgba(212,160,23,.4);margin-bottom:3px;}
+.cs{font-family:var(--fm);font-size:.6rem;color:rgba(255,255,255,.6);letter-spacing:.26em;}
+.pills{display:flex;justify-content:center;gap:14px;margin-top:.7rem;}
+.pill{font-family:var(--fm);font-size:.56rem;color:rgba(212,160,23,.45);display:flex;align-items:center;gap:4px;}
+.pdot{width:4px;height:4px;border-radius:50%;background:#4ade80;box-shadow:0 0 5px #4ade80;animation:pl 1.8s infinite;}
+.cb{padding:1.6rem 2.2rem 2rem;}
+.msg{height:25px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.7rem;letter-spacing:.12em;margin-bottom:.9rem;transition:all .3s;}
+.fg{margin-bottom:1.2rem;}
+label{display:block;font-family:var(--fm);font-size:.6rem;color:var(--gd);letter-spacing:.22em;margin-bottom:6px;}
+.iw{position:relative;}
+.ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.82rem;opacity:.32;pointer-events:none;transition:opacity .3s;z-index:1;}
+.iw:focus-within .ico{opacity:.85;}
+input[type=text],input[type=password]{width:100%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.09);color:#fff;padding:11px 12px 11px 36px;font-family:var(--fm);font-size:.86rem;letter-spacing:.07em;outline:none;transition:all .3s;border-radius:1px;}
+input:focus{border-color:var(--g);background:rgba(212,160,23,.04);box-shadow:0 0 0 2px rgba(212,160,23,.12);}
+input::placeholder{color:rgba(255,255,255,.18);}
+.btn{width:100%;background:var(--g);color:#000;border:none;padding:13px;font-family:var(--fd);font-size:.73rem;font-weight:700;letter-spacing:.2em;cursor:pointer;transition:all .3s;margin-top:.3rem;position:relative;overflow:hidden;border-radius:1px;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s;}
+.btn:hover::before{left:100%;}.btn:hover{background:var(--gb);transform:translateY(-2px);box-shadow:0 8px 26px rgba(212,160,23,.35);}
+.btn:active{transform:translateY(0);}
+.ft{margin-top:1.5rem;text-align:center;font-family:var(--fm);font-size:.66rem;letter-spacing:.1em;color:rgba(255,255,255,.6);border-top:1px solid rgba(212,160,23,.1);padding-top:1.3rem;display:flex;flex-direction:column;gap:7px;}
+.ft a{color:var(--g);text-decoration:none;transition:color .3s;}.ft a:hover{color:var(--gb);}
+.ft .bk{color:rgba(255,255,255,.22);}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="ht"><span class="hb2">⬡ DEUS MACHINA // TEAM PORTAL</span><div class="hr"><span class="hs"><span class="hdot"></span>ONLINE</span><span class="hs" id="clk">--:--:--</span></div></div>
+<div class="hbot"><span class="hbit">AUTH v3.0</span><span class="hbit">ENCRYPTED</span><span class="hbit">ROBOTICS & AUTOMATION TEAM</span></div>
+<div class="crn tl"></div><div class="crn tr"></div><div class="crn bl"></div><div class="crn br"></div>
+<div class="cw">
+  <div class="card">
+    <div class="beam"></div>
+    <div class="ic tl"></div><div class="ic tr"></div><div class="ic bl"></div><div class="ic br"></div>
+    <div class="ch">
+      <div class="lrw">
+        <img src="/logo.jpeg" alt="" onerror="this.style.display='none'">
+        <div class="ring"></div>
+      </div>
+      <div class="ct">SIGN IN</div>
+      <div class="cs">DEUS MACHINA // TEAM ACCESS</div>
+      <div class="pills">
+        <div class="pill"><div class="pdot"></div>SECURE</div>
+        <div class="pill"><div class="pdot" style="animation-delay:.6s"></div>LIVE</div>
+      </div>
+    </div>
+    <div class="cb">
+      <div class="msg" id="msg"></div>
+      <div class="fg">
+        <label>USERNAME</label>
+        <div class="iw"><span class="ico">◈</span><input type="text" id="un" placeholder="YOUR HANDLE" autocomplete="username"></div>
+      </div>
+      <div class="fg">
+        <label>PASSWORD</label>
+        <div class="iw"><span class="ico">⬡</span><input type="password" id="pw" placeholder="••••••••" autocomplete="current-password"></div>
+      </div>
+      <button class="btn" id="btn" onclick="go()">AUTHENTICATE →</button>
+      <div class="ft">
+        <span>NEW MEMBER? <a href="/register.html">REQUEST ACCESS</a></span>
+        <a class="bk" href="/">← RETURN TO MAIN SITE</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+setInterval(()=>{document.getElementById('clk').textContent=new Date().toUTCString().split(' ')[4]+' UTC';},1000);
+document.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+function sm(t,c){const e=document.getElementById('msg');e.textContent=t;e.style.color=c;}
+async function go(){
+  const u=document.getElementById('un').value.trim(),p=document.getElementById('pw').value;
+  const b=document.getElementById('btn');
+  if(!u||!p){sm('⚠  USERNAME AND PASSWORD REQUIRED','#ef4444');return;}
+  b.textContent='AUTHENTICATING...';b.style.opacity='.7';b.style.pointerEvents='none';
+  sm('ESTABLISHING SECURE CHANNEL...','rgba(212,160,23,.55)');
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+    const d=await r.json();
+    if(d.success){
+      sessionStorage.setItem('dm_user',JSON.stringify(d.user));
+      sm('✓  ACCESS GRANTED — LOADING...','#4ade80');
+      b.textContent='✓ ACCESS GRANTED';b.style.background='#4ade80';
+      setTimeout(()=>location.href='/',750);
+    } else {
+      sm('✗  '+(d.error||'INVALID CREDENTIALS'),'#ef4444');
+      b.textContent='AUTHENTICATE →';b.style.opacity='1';b.style.pointerEvents='auto';
+      const c=document.querySelector('.card');
+      c.style.transform='translateX(-5px)';setTimeout(()=>c.style.transform='translateX(5px)',60);setTimeout(()=>c.style.transform='',120);
+    }
+  } catch {
+    sm('⚠  SERVER OFFLINE — GUEST MODE','rgba(212,160,23,.7)');
+    sessionStorage.setItem('dm_user',JSON.stringify({username:u,fullname:u,role:'Guest',id:'local'}));
+    setTimeout(()=>location.href='/',800);
+  }
+}
+// BG canvas
+(function(){
+  const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+  let W,H;const G='rgba(212,160,23,';const mo={x:null,y:null};
+  window.addEventListener('mousemove',e=>{mo.x=e.clientX;mo.y=e.clientY;});
+  function rz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}rz();window.addEventListener('resize',rz);
+  const pts=Array.from({length:100},()=>({x:Math.random()*2800,y:Math.random()*2800,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.4,a:Math.random()*.5+.08}));
+  const hexes=[];for(let r=0;r<20;r++)for(let c=0;c<26;c++)if(Math.random()>.72)hexes.push({cx:c*66,cy:r*76+(c%2?38:0),r:28,a:Math.random()*.05+.01,p:Math.random()*Math.PI*2});
+  const gears=[{fx:.04,fy:.1,r:48,t:9,rot:0,s:.004},{fx:.93,fy:.9,r:40,t:8,rot:0,s:-.005},{fx:.07,fy:.87,r:32,t:7,rot:0,s:.007},{fx:.9,fy:.12,r:35,t:7,rot:0,s:-.006}];
+  function dHex(ctx,cx,cy,r){ctx.beginPath();for(let i=0;i<6;i++){const a=(i*Math.PI)/3-Math.PI/6;i===0?ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();}
+  function dGear(ctx,gcx,gcy,r,t,rot){const th=r*.28,tw=(Math.PI*2/t)*.46;ctx.beginPath();for(let i=0;i<t;i++){const a=(i/t)*Math.PI*2+rot,a2=a+tw;ctx.lineTo(gcx+Math.cos(a)*r,gcy+Math.sin(a)*r);ctx.lineTo(gcx+Math.cos(a)*(r+th),gcy+Math.sin(a)*(r+th));ctx.lineTo(gcx+Math.cos(a2)*(r+th),gcy+Math.sin(a2)*(r+th));ctx.lineTo(gcx+Math.cos(a2)*r,gcy+Math.sin(a2)*r);}ctx.closePath();}
+  const drones=[{x:.15,y:.28,vx:.5,vy:.1},{x:.82,y:.68,vx:-.38,vy:-.11}];
+  let t=0;
+  function fr(){
+    t++;cx.clearRect(0,0,W,H);
+    hexes.forEach(h=>{cx.strokeStyle=G+(h.a+Math.sin(t*.009+h.p)*.016)+')';cx.lineWidth=.5;dHex(cx,h.cx%W,h.cy%H,h.r);cx.stroke();});
+    gears.forEach(g=>{g.rot+=g.s;const gx=W*g.fx,gy=H*g.fy;cx.strokeStyle=G+'0.1)';cx.lineWidth=1;dGear(cx,gx,gy,g.r,g.t,g.rot);cx.stroke();cx.beginPath();cx.arc(gx,gy,g.r*.28,0,Math.PI*2);cx.stroke();});
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.fillStyle=G+p.a+')';cx.beginPath();cx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);cx.fill();});
+    for(let i=0;i<pts.length;i++){const pi=pts[i],px=pi.x%W,py=pi.y%H;for(let j=i+1;j<pts.length;j++){const pj=pts[j],qx=pj.x%W,qy=pj.y%H,d=Math.hypot(px-qx,py-qy);if(d<90){cx.strokeStyle=G+(0.1*(1-d/90))+')';cx.lineWidth=.5;cx.beginPath();cx.moveTo(px,py);cx.lineTo(qx,qy);cx.stroke();}}if(mo.x){const d=Math.hypot(px-mo.x,py-mo.y);if(d<180){cx.strokeStyle=G+(0.35*(1-d/180))+')';cx.lineWidth=.9;cx.beginPath();cx.moveTo(px,py);cx.lineTo(mo.x,mo.y);cx.stroke();}}}
+    drones.forEach(d=>{d.x+=d.vx/W;d.y+=d.vy/H;if(d.x<0)d.x=1;if(d.x>1)d.x=0;if(d.y<0)d.y=1;if(d.y>1)d.y=0;const dx=d.x*W,dy=d.y*H;cx.save();cx.translate(dx,dy);cx.strokeStyle=G+'0.2)';cx.fillStyle=G+'0.12)';cx.lineWidth=1;cx.fillRect(-6,-3,12,6);cx.strokeRect(-6,-3,12,6);[[-11,-11],[11,-11],[-11,11],[11,11]].forEach(([ax,ay])=>{cx.beginPath();cx.moveTo(0,0);cx.lineTo(ax,ay);cx.stroke();cx.beginPath();cx.arc(ax,ay,5,0,Math.PI*2);cx.stroke();});cx.restore();});
+    const rcx=W*.07,rcy=H*.88,rr=55,sw=(t*.013)%(Math.PI*2);
+    cx.strokeStyle=G+'0.09)';cx.lineWidth=.6;[1,.65,.33].forEach(f=>{cx.beginPath();cx.arc(rcx,rcy,rr*f,0,Math.PI*2);cx.stroke();});
+    cx.beginPath();cx.moveTo(rcx-rr,rcy);cx.lineTo(rcx+rr,rcy);cx.stroke();cx.beginPath();cx.moveTo(rcx,rcy-rr);cx.lineTo(rcx,rcy+rr);cx.stroke();
+    const sg=cx.createConicGradient(sw,rcx,rcy);sg.addColorStop(0,G+'0)');sg.addColorStop(.05,G+'.22)');sg.addColorStop(.07,G+'0)');sg.addColorStop(1,G+'0)');cx.fillStyle=sg;cx.beginPath();cx.arc(rcx,rcy,rr,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#4ade80';cx.shadowColor='#4ade80';cx.shadowBlur=7;cx.beginPath();cx.arc(rcx+20,rcy-16,2.2,0,Math.PI*2);cx.fill();cx.shadowBlur=0;
+    requestAnimationFrame(fr);
+  }
+  fr();
+})();
+</script>
+</body>
+</html>

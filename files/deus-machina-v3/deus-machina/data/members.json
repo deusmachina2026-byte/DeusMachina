@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "Member One",
+    "role": "Industrial Robotics Engineer",
+    "domain": "Industrial Robotics & Factory Automation",
+    "bio": "Specializing in industrial robotic arms, PLC programming, and smart manufacturing systems aligned with Industry 4.0 standards.",
+    "avatar": "",
+    "portfolio": "https://github.com/member1",
+    "linkedin": "",
+    "skills": ["ROS", "PLC", "SCADA", "Siemens TIA Portal", "KUKA Robotics"],
+    "icon": "⚙️"
+  },
+  {
+    "id": "2",
+    "name": "Member Two",
+    "role": "Mobile Robotics Specialist",
+    "domain": "Mobile Robotics & Navigation",
+    "bio": "Building autonomous mobile robots with advanced SLAM navigation, path planning, and real-time obstacle avoidance systems.",
+    "avatar": "",
+    "portfolio": "https://github.com/member2",
+    "linkedin": "",
+    "skills": ["SLAM", "ROS2", "LiDAR", "OpenCV", "Python"],
+    "icon": "🤖"
+  },
+  {
+    "id": "3",
+    "name": "Member Three",
+    "role": "Drone Systems Engineer",
+    "domain": "Unmanned Aerial Vehicles",
+    "bio": "Designing and programming autonomous drones for surveillance, mapping, and precision delivery applications.",
+    "avatar": "",
+    "portfolio": "https://github.com/member3",
+    "linkedin": "",
+    "skills": ["ArduPilot", "PX4", "Betaflight", "MAVLink", "Computer Vision"],
+    "icon": "🚁"
+  },
+  {
+    "id": "4",
+    "name": "Member Four",
+    "role": "Underwater Robotics Engineer",
+    "domain": "Subsea & Underwater Systems",
+    "bio": "Developing ROVs and AUVs for deep-sea exploration with pressure-resilient electronics and acoustic communication.",
+    "avatar": "",
+    "portfolio": "https://github.com/member4",
+    "linkedin": "",
+    "skills": ["ROV Design", "Thruster Control", "Acoustic Modems", "Waterproof PCB", "ArduSub"],
+    "icon": "🌊"
+  },
+  {
+    "id": "5",
+    "name": "Member Five",
+    "role": "IoT & Mechatronics Engineer",
+    "domain": "IoT Devices & Mechatronics",
+    "bio": "Creating smart embedded systems and IoT networks for industrial monitoring, predictive maintenance, and edge computing.",
+    "avatar": "",
+    "portfolio": "https://github.com/member5",
+    "linkedin": "",
+    "skills": ["ESP32", "MQTT", "TensorFlow Lite", "FreeRTOS", "PCB Design"],
+    "icon": "📡"
+  },
+  {
+    "id": "6",
+    "name": "Member Six",
+    "role": "Industry 4.0 Architect",
+    "domain": "Industry 4.0 & Digital Twin",
+    "bio": "Architecting smart factories with digital twin technology, cyber-physical systems, and AI-powered quality control pipelines.",
+    "avatar": "",
+    "portfolio": "https://github.com/member6",
+    "linkedin": "",
+    "skills": ["Digital Twin", "OPC-UA", "Azure IoT", "AI/ML", "Cyber-Physical Systems"],
+    "icon": "🏭"
+  }
+]

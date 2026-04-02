@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOIN // DEUS MACHINA</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--g:#D4A017;--gb:#F5C842;--gd:#8B6914;--fd:'Orbitron',monospace;--fm:'Share Tech Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;min-height:100%;background:#000;}
+body{display:flex;align-items:flex-start;justify-content:center;font-family:'Rajdhani',sans-serif;padding:60px 16px 60px;overflow-y:auto;}
+#bgc{position:fixed;inset:0;z-index:0;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.035) 2px,rgba(0,0,0,.035) 4px);}
+.ht{position:fixed;top:0;left:0;right:0;height:38px;z-index:10;pointer-events:none;background:rgba(0,0,0,.8);border-bottom:1px solid rgba(212,160,23,.18);display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.hb2{font-family:var(--fd);font-size:.56rem;font-weight:700;color:var(--gb);letter-spacing:.26em;}
+.hs{font-family:var(--fm);font-size:.54rem;color:rgba(212,160,23,.4);letter-spacing:.13em;}
+.hdot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;margin-right:5px;animation:pl 2s infinite;}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.3}}
+.hbot{position:fixed;bottom:0;left:0;right:0;height:30px;z-index:10;pointer-events:none;background:rgba(0,0,0,.75);border-top:1px solid rgba(212,160,23,.1);display:flex;align-items:center;padding:0 24px;gap:28px;}
+.hbit{font-family:var(--fm);font-size:.52rem;color:rgba(212,160,23,.35);letter-spacing:.12em;}
+.crn{position:fixed;width:44px;height:44px;border-color:rgba(212,160,23,.3);border-style:solid;pointer-events:none;z-index:10;}
+.crn.tl{top:48px;left:12px;border-width:2px 0 0 2px;}.crn.tr{top:48px;right:12px;border-width:2px 2px 0 0;}
+.crn.bl{bottom:40px;left:12px;border-width:0 0 2px 2px;}.crn.br{bottom:40px;right:12px;border-width:0 2px 2px 0;}
+.cw{position:relative;z-index:20;width:min(460px,95vw);margin-top:10px;animation:ci .65s cubic-bezier(.16,1,.3,1) both;}
+@keyframes ci{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.card{background:rgba(4,4,7,.93);backdrop-filter:blur(28px);border:1px solid rgba(212,160,23,.28);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gb),transparent);}
+.beam{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(212,160,23,.4),transparent);animation:bm 4s ease-in-out infinite;pointer-events:none;}
+@keyframes bm{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+.ic{position:absolute;width:11px;height:11px;border-color:rgba(212,160,23,.5);border-style:solid;}
+.ic.tl{top:6px;left:6px;border-width:1px 0 0 1px;}.ic.tr{top:6px;right:6px;border-width:1px 1px 0 0;}
+.ic.bl{bottom:6px;left:6px;border-width:0 0 1px 1px;}.ic.br{bottom:6px;right:6px;border-width:0 1px 1px 0;}
+.ch{padding:1.7rem 2.2rem 1.2rem;text-align:center;border-bottom:1px solid rgba(212,160,23,.1);}
+.lrw{width:62px;height:62px;margin:0 auto .8rem;position:relative;}
+.lrw img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 12px rgba(212,160,23,.75));border-radius:50%;}
+.ring{position:absolute;inset:-8px;border:1px solid rgba(212,160,23,.18);border-radius:50%;animation:sp 9s linear infinite;}
+.ring::before{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:5px;height:5px;background:var(--gb);border-radius:50%;box-shadow:0 0 8px var(--gb);}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ct{font-family:var(--fd);font-size:1.4rem;font-weight:900;color:var(--gb);letter-spacing:.16em;text-shadow:0 0 20px rgba(212,160,23,.4);margin-bottom:3px;}
+.cs{font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.55);letter-spacing:.24em;}
+.cb{padding:1.5rem 2.2rem 2rem;}
+.msg{min-height:24px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:.68rem;letter-spacing:.11em;margin-bottom:.9rem;transition:all .3s;text-align:center;}
+/* invite code banner */
+.invite-note{background:rgba(212,160,23,.06);border:1px solid rgba(212,160,23,.2);border-radius:1px;padding:10px 14px;margin-bottom:1.3rem;font-family:var(--fm);font-size:.65rem;color:rgba(212,160,23,.65);letter-spacing:.1em;line-height:1.5;text-align:center;}
+.invite-note strong{color:var(--gb);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.fg{margin-bottom:1.15rem;}
+label{display:block;font-family:var(--fm);font-size:.6rem;color:var(--gd);letter-spacing:.2em;margin-bottom:6px;}
+.iw{position:relative;}
+.ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.8rem;opacity:.3;pointer-events:none;transition:opacity .3s;z-index:1;}
+.iw:focus-within .ico{opacity:.8;}
+input[type=text],input[type=password],textarea{width:100%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.09);color:#fff;padding:11px 12px 11px 36px;font-family:var(--fm);font-size:.84rem;letter-spacing:.06em;outline:none;transition:all .3s;border-radius:1px;}
+textarea{padding:10px 12px;min-height:78px;resize:vertical;font-family:'Rajdhani',sans-serif;font-size:.95rem;letter-spacing:0;}
+input:focus,textarea:focus{border-color:var(--g);background:rgba(212,160,23,.04);box-shadow:0 0 0 2px rgba(212,160,23,.11);}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.17);}
+/* password strength */
+.str{display:flex;gap:3px;margin-top:5px;}
+.ss{flex:1;height:2px;background:rgba(255,255,255,.07);border-radius:1px;transition:background .3s;}
+/* requirements list */
+.reqs{margin-top:6px;display:flex;flex-direction:column;gap:3px;}
+.req{font-family:var(--fm);font-size:.58rem;color:rgba(255,255,255,.28);letter-spacing:.08em;display:flex;gap:5px;align-items:center;}
+.req.ok{color:#4ade80;}.req .rk{font-size:.7rem;}
+.btn{width:100%;background:var(--g);color:#000;border:none;padding:13px;font-family:var(--fd);font-size:.71rem;font-weight:700;letter-spacing:.2em;cursor:pointer;transition:all .3s;margin-top:.3rem;position:relative;overflow:hidden;border-radius:1px;}
+.btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s;}
+.btn:hover::before{left:100%;}.btn:hover{background:var(--gb);transform:translateY(-2px);box-shadow:0 8px 26px rgba(212,160,23,.35);}
+.ft{margin-top:1.4rem;text-align:center;font-family:var(--fm);font-size:.64rem;letter-spacing:.1em;color:rgba(255,255,255,.55);border-top:1px solid rgba(212,160,23,.1);padding-top:1.2rem;display:flex;flex-direction:column;gap:6px;}
+.ft a{color:var(--g);text-decoration:none;transition:color .3s;}.ft a:hover{color:var(--gb);}
+.ft .bk{color:rgba(255,255,255,.2);}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<div class="ht"><span class="hb2">⬡ DEUS MACHINA // NEW MEMBER REGISTRATION</span><span class="hs" id="clk">--:--:--</span></div>
+<div class="hbot"><span class="hbit">INVITE CODE REQUIRED</span><span class="hbit">TEAM CAPACITY: 6 MEMBERS</span><span class="hbit">ROBOTICS & AUTOMATION</span></div>
+<div class="crn tl"></div><div class="crn tr"></div><div class="crn bl"></div><div class="crn br"></div>
+<div class="cw">
+  <div class="card">
+    <div class="beam"></div>
+    <div class="ic tl"></div><div class="ic tr"></div><div class="ic bl"></div><div class="ic br"></div>
+    <div class="ch">
+      <div class="lrw">
+        <img src="/logo.jpeg" alt="" onerror="this.style.display='none'">
+        <div class="ring"></div>
+      </div>
+      <div class="ct">JOIN THE TEAM</div>
+      <div class="cs">CREATE YOUR MEMBER PROFILE</div>
+    </div>
+    <div class="cb">
+      <div class="msg" id="msg"></div>
+
+      <div class="invite-note">
+        🔑 You need a <strong>TEAM INVITE CODE</strong> to register.<br>
+        Ask your team lead for the code before proceeding.
+      </div>
+
+      <div class="fg">
+        <label>TEAM INVITE CODE *</label>
+        <div class="iw"><span class="ico">🔑</span><input type="text" id="inv" placeholder="e.g. DEUS-2025" style="text-transform:uppercase;letter-spacing:.2em;"></div>
+      </div>
+
+      <div class="fr">
+        <div class="fg">
+          <label>USERNAME *</label>
+          <div class="iw"><span class="ico">◈</span><input type="text" id="un" placeholder="YOUR HANDLE" autocomplete="username"></div>
+        </div>
+        <div class="fg">
+          <label>FULL NAME *</label>
+          <div class="iw"><span class="ico">◇</span><input type="text" id="fn" placeholder="REAL NAME" autocomplete="name"></div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>ROLE / SPECIALISATION *</label>
+        <div class="iw"><span class="ico">⬡</span><input type="text" id="rl" placeholder="e.g. DRONE SYSTEMS ENGINEER"></div>
+      </div>
+
+      <div class="fg">
+        <label>SHORT BIO</label>
+        <textarea id="bio" placeholder="Briefly describe your expertise and what you work on..."></textarea>
+      </div>
+
+      <div class="fr">
+        <div class="fg">
+          <label>PASSWORD * <span style="color:rgba(212,160,23,.4);font-size:.55rem;">(MIN 6 CHARS)</span></label>
+          <div class="iw"><span class="ico">🔒</span><input type="password" id="pw" placeholder="MIN 6 CHARS" oninput="chk(this.value)"></div>
+          <div class="str"><div class="ss" id="s1"></div><div class="ss" id="s2"></div><div class="ss" id="s3"></div><div class="ss" id="s4"></div></div>
+          <div class="reqs">
+            <div class="req" id="r1"><span class="rk">○</span>AT LEAST 6 CHARACTERS</div>
+            <div class="req" id="r2"><span class="rk">○</span>CONTAINS A NUMBER</div>
+            <div class="req" id="r3"><span class="rk">○</span>CONTAINS UPPERCASE</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label>CONFIRM PASSWORD *</label>
+          <div class="iw"><span class="ico">🔒</span><input type="password" id="pw2" placeholder="REPEAT"></div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn" onclick="go()">REQUEST ACCESS →</button>
+      <div class="ft">
+        <span>ALREADY A MEMBER? <a href="/login.html">SIGN IN</a></span>
+        <a class="bk" href="/">← RETURN TO MAIN SITE</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+setInterval(()=>{document.getElementById('clk').textContent=new Date().toUTCString().split(' ')[4]+' UTC';},1000);
+document.addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+function sm(t,c){const e=document.getElementById('msg');e.textContent=t;e.style.color=c;}
+function chk(v){
+  const segs=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3'),document.getElementById('s4')];
+  const r1=v.length>=6,r2=/\d/.test(v),r3=/[A-Z]/.test(v);
+  const sc=(r1?1:0)+(r2?1:0)+(r3?1:0)+Math.min(Math.floor(v.length/10),1);
+  const cols=['transparent','#ef4444','var(--g)','var(--gb)','#4ade80'];
+  segs.forEach((s,i)=>{s.style.background=i<sc?cols[sc]:'rgba(255,255,255,.07)';});
+  const upd=(id,ok)=>{const el=document.getElementById(id);el.classList.toggle('ok',ok);el.querySelector('.rk').textContent=ok?'✓':'○';};
+  upd('r1',r1);upd('r2',r2);upd('r3',r3);
+}
+async function go(){
+  const inv=document.getElementById('inv').value.trim();
+  const un=document.getElementById('un').value.trim();
+  const fn=document.getElementById('fn').value.trim();
+  const rl=document.getElementById('rl').value.trim();
+  const bio=document.getElementById('bio').value.trim();
+  const pw=document.getElementById('pw').value;
+  const pw2=document.getElementById('pw2').value;
+  const b=document.getElementById('btn');
+  if(!inv)return sm('⚠  TEAM INVITE CODE IS REQUIRED','#ef4444');
+  if(!un||!fn||!rl)return sm('⚠  USERNAME, FULL NAME & ROLE ARE REQUIRED','#ef4444');
+  if(!pw||pw.length<6)return sm('⚠  PASSWORD MUST BE AT LEAST 6 CHARACTERS','#ef4444');
+  if(pw!==pw2)return sm('⚠  PASSWORDS DO NOT MATCH','#ef4444');
+  b.textContent='SUBMITTING REQUEST...';b.style.opacity='.7';b.style.pointerEvents='none';
+  sm('TRANSMITTING TO TEAM SERVER...','rgba(212,160,23,.55)');
+  try{
+    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:un,fullname:fn,role:rl,bio,password:pw,inviteCode:inv})});
+    const d=await r.json();
+    if(d.success){
+      sm('✓  WELCOME TO DEUS MACHINA! REDIRECTING...','#4ade80');
+      b.textContent='✓ REGISTERED';b.style.background='#4ade80';
+      setTimeout(()=>location.href='/login.html',1200);
+    } else {
+      sm('✗  '+(d.error||'REGISTRATION FAILED'),'#ef4444');
+      b.textContent='REQUEST ACCESS →';b.style.opacity='1';b.style.pointerEvents='auto';
+    }
+  } catch {
+    sm('⚠  OFFLINE — TRY AGAIN WHEN SERVER IS LIVE','rgba(212,160,23,.7)');
+    b.textContent='REQUEST ACCESS →';b.style.opacity='1';b.style.pointerEvents='auto';
+  }
+}
+// same bg canvas as login
+(function(){
+  const cv=document.getElementById('bgc'),cx=cv.getContext('2d');
+  let W,H;const G='rgba(212,160,23,';const mo={x:null,y:null};
+  window.addEventListener('mousemove',e=>{mo.x=e.clientX;mo.y=e.clientY;});
+  function rz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}rz();window.addEventListener('resize',rz);
+  const pts=Array.from({length:90},()=>({x:Math.random()*2800,y:Math.random()*2800,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.4+.4,a:Math.random()*.5+.08}));
+  const hexes=[];for(let r=0;r<20;r++)for(let c=0;c<26;c++)if(Math.random()>.74)hexes.push({cx:c*66,cy:r*76+(c%2?38:0),r:27,a:Math.random()*.05+.01,p:Math.random()*Math.PI*2});
+  const gears=[{fx:.04,fy:.1,r:44,t:8,rot:0,s:.004},{fx:.93,fy:.9,r:38,t:8,rot:0,s:-.005},{fx:.88,fy:.1,r:30,t:7,rot:0,s:.007}];
+  function dHex(ctx,cx,cy,r){ctx.beginPath();for(let i=0;i<6;i++){const a=(i*Math.PI)/3-Math.PI/6;i===0?ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a)):ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();}
+  function dGear(ctx,gcx,gcy,r,t,rot){const th=r*.27,tw=(Math.PI*2/t)*.44;ctx.beginPath();for(let i=0;i<t;i++){const a=(i/t)*Math.PI*2+rot,a2=a+tw;ctx.lineTo(gcx+Math.cos(a)*r,gcy+Math.sin(a)*r);ctx.lineTo(gcx+Math.cos(a)*(r+th),gcy+Math.sin(a)*(r+th));ctx.lineTo(gcx+Math.cos(a2)*(r+th),gcy+Math.sin(a2)*(r+th));ctx.lineTo(gcx+Math.cos(a2)*r,gcy+Math.sin(a2)*r);}ctx.closePath();}
+  let t=0;
+  function fr(){
+    t++;cx.clearRect(0,0,W,H);
+    hexes.forEach(h=>{cx.strokeStyle=G+(h.a+Math.sin(t*.009+h.p)*.015)+')';cx.lineWidth=.5;dHex(cx,h.cx%W,h.cy%H,h.r);cx.stroke();});
+    gears.forEach(g=>{g.rot+=g.s;const gx=W*g.fx,gy=H*g.fy;cx.strokeStyle=G+'0.09)';cx.lineWidth=1;dGear(cx,gx,gy,g.r,g.t,g.rot);cx.stroke();cx.beginPath();cx.arc(gx,gy,g.r*.28,0,Math.PI*2);cx.stroke();});
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.fillStyle=G+p.a+')';cx.beginPath();cx.arc(p.x%W,p.y%H,p.r,0,Math.PI*2);cx.fill();});
+    for(let i=0;i<pts.length;i++){const pi=pts[i],px=pi.x%W,py=pi.y%H;for(let j=i+1;j<pts.length;j++){const pj=pts[j],qx=pj.x%W,qy=pj.y%H,d=Math.hypot(px-qx,py-qy);if(d<85){cx.strokeStyle=G+(0.09*(1-d/85))+')';cx.lineWidth=.5;cx.beginPath();cx.moveTo(px,py);cx.lineTo(qx,qy);cx.stroke();}}if(mo.x){const d=Math.hypot(px-mo.x,py-mo.y);if(d<170){cx.strokeStyle=G+(0.32*(1-d/170))+')';cx.lineWidth=.85;cx.beginPath();cx.moveTo(px,py);cx.lineTo(mo.x,mo.y);cx.stroke();}}}
+    requestAnimationFrame(fr);
+  }
+  fr();
+})();
+</script>
+</body>
+</html>

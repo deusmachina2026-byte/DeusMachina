@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEUS MACHINA — Robotics & Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════
+   DEUS MACHINA — DESIGN SYSTEM
+════════════════════════════════════════════════ */
+:root {
+  --gold: #D4A017;
+  --gold-bright: #F5C842;
+  --gold-dim: #8B6914;
+  --gold-glow: rgba(212,160,23,0.3);
+  --black: #000000;
+  --dark: #0a0a0a;
+  --dark2: #111111;
+  --dark3: #181818;
+  --white: #ffffff;
+  --white-dim: rgba(255,255,255,0.7);
+  --white-faint: rgba(255,255,255,0.08);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --border: 1px solid rgba(212,160,23,0.25);
+  --border-bright: 1px solid rgba(212,160,23,0.7);
+  --radius: 2px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── ANIMATED BACKGROUND CANVAS ── */
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.page-wrap { position: relative; z-index: 1; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ── NAVIGATION ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 3rem;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 44px; width: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px var(--gold));
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+}
+.nav-brand span {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: var(--white-dim);
+  letter-spacing: 0.3em;
+  font-family: var(--font-mono);
+}
+
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  color: var(--white-dim);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold-bright);
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold-bright); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-admin-btn {
+  background: transparent;
+  border: var(--border-bright);
+  color: var(--gold);
+  padding: 8px 20px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+.nav-admin-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+/* ── HERO SECTION ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 3rem 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+}
+
+.hero-logo-wrap {
+  position: relative;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-logo-wrap img {
+  width: min(340px, 60vw);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(212,160,23,0.6));
+  animation: logoFloat 6s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-title .gold { color: var(--gold-bright); }
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  color: var(--white-dim);
+  letter-spacing: 0.25em;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+
+.hero-domains {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.1s forwards;
+}
+.domain-tag {
+  background: var(--white-faint);
+  border: var(--border);
+  color: var(--gold);
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+.domain-tag:hover {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+}
+
+.hero-cta-row {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.3s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,160,23,0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: var(--border-bright);
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-secondary:hover {
+  background: var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+/* ── STATS BAR ── */
+#stats-bar {
+  padding: 0;
+  background: var(--dark2);
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.stat-item {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-right: var(--border);
+  position: relative;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  display: block;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(212,160,23,0.5);
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--white-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 6px;
+  display: block;
+}
+
+/* ── SECTION BASICS ── */
+section { padding: 100px 3rem; }
+
+.section-header {
+  display: flex; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.2em;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+.section-title .gold { color: var(--gold-bright); }
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-dim), transparent);
+}
+
+/* ── TEAM SECTION ── */
+#team { background: var(--dark); }
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5px;
+  background: rgba(212,160,23,0.12);
+  border: 1px solid rgba(212,160,23,0.12);
+}
+
+.member-card {
+  background: var(--dark2);
+  padding: 2.5rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.member-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+.member-card:hover::before { transform: scaleX(1); }
+.member-card:hover { background: var(--dark3); }
+
+.member-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.member-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.member-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.member-domain {
+  font-size: 0.85rem;
+  color: var(--gold-dim);
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+}
+.member-bio {
+  font-size: 1rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.member-skills {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1.5rem;
+}
+.skill-chip {
+  background: rgba(212,160,23,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  color: var(--white-dim);
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border-radius: 1px;
+}
+.member-links { display: flex; gap: 12px; }
+.member-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  border: var(--border);
+  padding: 6px 14px;
+  transition: var(--transition);
+}
+.member-link:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+/* ── PROJECTS SECTION ── */
+#projects { background: var(--black); }
+
+.project-filters {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.filter-btn {
+  background: transparent;
+  border: var(--border);
+  color: var(--white-dim);
+  padding: 8px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,160,23,0.08);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--dark2);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+.project-card:hover {
+  border-color: rgba(212,160,23,0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(212,160,23,0.1);
+}
+
+.project-img {
+  width: 100%; height: 200px;
+  object-fit: cover;
+  background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+.project-img-placeholder {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, var(--dark3) 0%, var(--dark2) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.project-img-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(212,160,23,0.03) 20px,
+    rgba(212,160,23,0.03) 40px
+  );
+}
+
+.project-body { padding: 1.8rem; }
+
+.project-meta {
+  display: flex; gap: 8px; align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.project-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius);
+}
+.badge-team { background: rgba(212,160,23,0.15); color: var(--gold); border: 1px solid rgba(212,160,23,0.3); }
+.badge-individual { background: rgba(255,255,255,0.06); color: var(--white-dim); border: 1px solid rgba(255,255,255,0.12); }
+.badge-completed { color: #4ade80; border: 1px solid rgba(74,222,128,0.3); background: rgba(74,222,128,0.08); }
+.badge-progress { color: var(--gold-bright); border: 1px solid rgba(212,160,23,0.3); background: rgba(212,160,23,0.08); }
+
+.project-type {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+  line-height: 1.3;
+}
+.project-desc {
+  font-size: 0.95rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+
+.project-tech {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1.2rem;
+}
+.tech-tag {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.project-award {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(212,160,23,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  margin-bottom: 1.2rem;
+}
+.award-icon { font-size: 1rem; }
+.award-text { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold); }
+
+.project-links { display: flex; gap: 10px; }
+.project-link {
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  border: var(--border);
+  padding: 6px 14px;
+  transition: var(--transition);
+}
+.project-link:hover { color: var(--gold-bright); border-color: var(--gold); }
+
+/* ── PROJECT ADMIN ACTIONS ── */
+.project-actions {
+  display: flex; gap: 6px; margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.action-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.4);
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+  flex: 1;
+  text-align: center;
+}
+.action-btn.edit:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,160,23,0.08);
+}
+.action-btn.delete:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239,68,68,0.08);
+}
+
+/* ── DELETE CONFIRM MODAL ── */
+.confirm-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.94);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  display: none; align-items: center; justify-content: center;
+}
+.confirm-overlay.open { display: flex; }
+.confirm-box {
+  background: var(--dark2);
+  border: 1px solid rgba(239,68,68,0.5);
+  padding: 2.5rem;
+  width: min(420px, 90vw);
+  text-align: center;
+  position: relative;
+}
+.confirm-box::before {
+  content: ''; position: absolute; top:0;left:0;right:0;height:2px;
+  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+}
+.confirm-title {
+  font-family: var(--font-display); font-size: 1rem; font-weight:700;
+  color: #ef4444; letter-spacing: 0.15em; margin-bottom: 1rem;
+}
+.confirm-msg {
+  font-family: var(--font-mono); font-size: 0.8rem;
+  color: var(--white-dim); margin-bottom: 2rem; line-height: 1.6;
+}
+.confirm-actions { display:flex; gap:10px; }
+.btn-danger {
+  flex:1; background:#ef4444; color:#fff; border:none;
+  padding:12px; font-family:var(--font-display); font-size:0.72rem;
+  font-weight:700; letter-spacing:0.15em; cursor:pointer; transition:var(--transition);
+}
+.btn-danger:hover { background:#dc2626; }
+.btn-cancel-confirm {
+  flex:1; background:transparent; color:var(--white-dim);
+  border:1px solid rgba(255,255,255,0.15); padding:12px;
+  font-family:var(--font-display); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.15em; cursor:pointer; transition:var(--transition);
+}
+.btn-cancel-confirm:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── COMPETITIONS SECTION ── */
+#competitions { background: var(--dark); }
+
+.competitions-list { display: flex; flex-direction: column; gap: 1px; background: rgba(212,160,23,0.1); }
+.competition-row {
+  background: var(--dark2);
+  padding: 2rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  transition: var(--transition);
+}
+.competition-row:hover { background: var(--dark3); }
+.comp-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--white); }
+.comp-project { font-size: 0.9rem; color: var(--white-dim); }
+.comp-award { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; }
+.comp-type { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-dim); }
+
+/* ── ABOUT / CONTACT ── */
+#about { background: var(--black); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1.15rem;
+  color: var(--white-dim);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+.about-text p strong { color: var(--gold); font-weight: 600; }
+
+.contact-card {
+  background: var(--dark2);
+  border: var(--border);
+  padding: 2.5rem;
+}
+.contact-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+}
+.contact-item {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: var(--white-dim);
+}
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.15em;
+  min-width: 80px;
+  margin-top: 2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2);
+  border-top: var(--border);
+  padding: 3rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+.footer-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  letter-spacing: 0.15em;
+  opacity: 0.5;
+}
+
+/* ── MODAL / ADMIN PANEL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--dark2);
+  border: var(--border-bright);
+  width: min(700px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius);
+  position: relative;
+}
+.modal-header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0;
+  background: var(--dark2);
+  z-index: 1;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.modal-close {
+  background: none; border: none;
+  color: var(--white-dim);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--transition);
+}
+.modal-close:hover { color: var(--gold); }
+
+.modal-body { padding: 2rem 2.5rem; }
+
+.tab-nav {
+  display: flex; gap: 2px; margin-bottom: 2rem;
+  background: var(--dark3);
+  padding: 4px;
+  border-radius: var(--radius);
+}
+.tab-btn {
+  flex: 1;
+  background: none; border: none;
+  color: var(--white-dim);
+  padding: 10px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+.tab-btn.active {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Form styles */
+.form-group { margin-bottom: 1.5rem; }
+label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+input[type="text"],
+input[type="url"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  background: var(--dark3);
+  border: var(--border);
+  color: var(--white);
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(212,160,23,0.15);
+}
+textarea { min-height: 100px; resize: vertical; }
+select option { background: var(--dark3); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; }
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  display: none;
+}
+.alert.success { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: #4ade80; }
+.alert.error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; }
+.alert.show { display: block; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── GLITCH EFFECT ── */
+.glitch {
+  position: relative;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+}
+.glitch::before {
+  animation: glitch1 3s infinite;
+  color: rgba(212,160,23,0.6);
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+.glitch::after {
+  animation: glitch2 3s infinite;
+  color: rgba(255,255,255,0.4);
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 1px); }
+  94% { transform: translate(3px, -1px); }
+  96% { transform: translate(0); }
+}
+@keyframes glitch2 {
+  0%, 88%, 100% { transform: translate(0); }
+  90% { transform: translate(3px, 2px); }
+  93% { transform: translate(-3px, -1px); }
+  95% { transform: translate(0); }
+}
+
+/* ── SCANLINE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+}
+
+/* ── CORNER DECORATIONS ── */
+.corner-deco {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-color: var(--gold-dim);
+  border-style: solid;
+  opacity: 0.5;
+}
+.corner-deco.tl { top: 1rem; left: 1rem; border-width: 1px 0 0 1px; }
+.corner-deco.tr { top: 1rem; right: 1rem; border-width: 1px 1px 0 0; }
+.corner-deco.bl { bottom: 1rem; left: 1rem; border-width: 0 0 1px 1px; }
+.corner-deco.br { bottom: 1rem; right: 1rem; border-width: 0 1px 1px 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 70px 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .competition-row { grid-template-columns: 1fr 1fr; font-size: 0.9rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .members-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<div class="page-wrap">
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <img src="/logo.jpeg" alt="Deus Machina Logo" id="nav-logo-img">
+    <div class="nav-brand">
+      DEUS MACHINA
+      <span>ROBOTICS & AUTOMATION</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#team">Team</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#competitions">Competitions</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <!-- shown when logged out -->
+  <a href="/login.html" class="nav-admin-btn" id="nav-login-btn" style="display:none;">⬡ SIGN IN</a>
+  <!-- shown when logged in -->
+  <div id="nav-user-zone" style="display:none;display:flex;align-items:center;gap:12px;">
+    <div id="nav-user-chip" style="font-family:var(--font-mono);font-size:.65rem;color:var(--gold);letter-spacing:.12em;border:var(--border);padding:6px 14px;border-radius:var(--radius);"></div>
+    <button class="nav-admin-btn" onclick="openAdmin()">⬡ ADD PROJECT</button>
+    <button class="nav-admin-btn" onclick="doLogout()" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.4);">SIGN OUT</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="corner-deco tl"></div>
+  <div class="corner-deco tr"></div>
+  <div class="corner-deco bl"></div>
+  <div class="corner-deco br"></div>
+
+  <p class="hero-eyebrow">[ EST. 2024 // INDIA ]</p>
+
+  <div class="hero-logo-wrap">
+    <img src="/logo.jpeg" alt="Deus Machina" id="hero-logo">
+  </div>
+
+  <h1 class="hero-title glitch" data-text="DEUS MACHINA">
+    <span class="gold">DEUS</span> MACHINA
+  </h1>
+  <p class="hero-subtitle">ROBOTICS &amp; AUTOMATION COLLECTIVE</p>
+
+  <div class="hero-domains">
+    <span class="domain-tag">⚙️ Industrial Robotics</span>
+    <span class="domain-tag">🤖 Mobile Robotics</span>
+    <span class="domain-tag">🚁 Drone Systems</span>
+    <span class="domain-tag">🌊 Underwater ROV</span>
+    <span class="domain-tag">📡 IoT Devices</span>
+    <span class="domain-tag">🏭 Industry 4.0</span>
+    <span class="domain-tag">⚡ Mechatronics</span>
+    <span class="domain-tag">🔧 Factory Automation</span>
+  </div>
+
+  <div class="hero-cta-row">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#team" class="btn-secondary">Meet the Team</a>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div id="stats-bar">
+  <div class="stats-inner" id="stats-inner">
+    <div class="stat-item"><span class="stat-num" id="stat-members">6</span><span class="stat-label">Engineers</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-projects">—</span><span class="stat-label">Projects</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-team">—</span><span class="stat-label">Team Projects</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-competitions">—</span><span class="stat-label">Competitions</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-awards">—</span><span class="stat-label">Awards</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-domains">8</span><span class="stat-label">Domains</span></div>
+  </div>
+</div>
+
+<!-- ── TEAM SECTION ── -->
+<section id="team">
+  <div class="section-header reveal">
+    <span class="section-number">01 //</span>
+    <h2 class="section-title">THE <span class="gold">ENGINEERS</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="members-grid" id="members-grid">
+    <!-- Loaded dynamically -->
+  </div>
+</section>
+
+<!-- ── PROJECTS SECTION ── -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-number">02 //</span>
+    <h2 class="section-title">OUR <span class="gold">WORK</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="project-filters reveal">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">ALL</button>
+    <button class="filter-btn" onclick="filterProjects('team', this)">TEAM PROJECTS</button>
+    <button class="filter-btn" onclick="filterProjects('individual', this)">INDIVIDUAL</button>
+    <button class="filter-btn" onclick="filterProjects('completed', this)">COMPLETED</button>
+    <button class="filter-btn" onclick="filterProjects('progress', this)">IN PROGRESS</button>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <!-- Loaded dynamically -->
+  </div>
+</section>
+
+<!-- ── COMPETITIONS SECTION ── -->
+<section id="competitions">
+  <div class="section-header reveal">
+    <span class="section-number">03 //</span>
+    <h2 class="section-title">COMPETITIONS <span class="gold">&amp; AWARDS</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="competitions-list reveal" id="competitions-list">
+    <!-- Loaded dynamically -->
+  </div>
+</section>
+
+<!-- ── ABOUT SECTION ── -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-number">04 //</span>
+    <h2 class="section-title">ABOUT <span class="gold">US</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p><strong>Deus Machina</strong> is an elite robotics and automation collective of 6 engineers pushing the boundaries of what machines can do. We operate across the full spectrum of intelligent systems — from factory floors to ocean depths, from circuit boards to autonomous skies.</p>
+      <p>We build robots that <strong>think, move, and sense</strong>. Our work spans industrial automation, mobile robotics, drone systems, underwater vehicles, IoT networks, and Industry 4.0 architecture — all unified under one philosophy: precision engineering meets creative vision.</p>
+      <p>We compete. We build. We iterate. Every project is a step toward a future where machines augment human capability at every scale.</p>
+      <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--gold-dim); letter-spacing: 0.15em; margin-top: 2rem;">
+        [ DEUS EX MACHINA — GOD FROM THE MACHINE ]
+      </p>
+    </div>
+    <div class="contact-card">
+      <h3>⬡ CONNECT</h3>
+      <div class="contact-item">
+        <span class="contact-label">GITHUB</span>
+        <span>github.com/deus-machina-team</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">EMAIL</span>
+        <span>team@deusmachina.in</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">DOMAIN</span>
+        <span>Robotics & Automation</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">BASE</span>
+        <span>India</span>
+      </div>
+      <br>
+      <a href="https://github.com/deus-machina-team" class="btn-primary" style="width:100%; text-align:center; display:block;">
+        VIEW GITHUB →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">DEUS MACHINA</div>
+  <p class="footer-text">© 2025 DEUS MACHINA ROBOTICS & AUTOMATION // ALL SYSTEMS OPERATIONAL</p>
+</footer>
+
+</div><!-- end page-wrap -->
+
+<!-- ══════════════════════════════════════════════
+     ADMIN MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">⬡ CONTROL PANEL</span>
+      <button class="modal-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('add-project')">ADD PROJECT</button>
+        <button class="tab-btn" onclick="switchTab('edit-project')">EDIT PROJECT</button>
+        <button class="tab-btn" onclick="switchTab('edit-member')">EDIT MEMBER</button>
+      </div>
+
+      <!-- ADD PROJECT TAB -->
+      <div class="tab-panel active" id="tab-add-project">
+        <div class="alert" id="project-alert"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Project Title *</label>
+            <input type="text" id="p-title" placeholder="e.g. Autonomous Navigation Bot">
+          </div>
+          <div class="form-group">
+            <label>Domain / Type *</label>
+            <select id="p-type">
+              <option>Industrial Robotics</option>
+              <option>Mobile Robotics</option>
+              <option>Drone Systems</option>
+              <option>Underwater Robotics</option>
+              <option>IoT & Mechatronics</option>
+              <option>Industry 4.0</option>
+              <option>Factory Automation</option>
+              <option>Mechatronics</option>
+              <option>General</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="p-desc" placeholder="Describe the project, its objectives, and impact..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="p-category">
+              <option value="team">Team Project</option>
+              <option value="individual">Individual Project</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="p-status">
+              <option>In Progress</option>
+              <option>Completed</option>
+              <option>Planned</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Technologies (comma-separated)</label>
+          <input type="text" id="p-tech" placeholder="e.g. ROS2, Python, OpenCV, Arduino">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Competition Name</label>
+            <input type="text" id="p-competition" placeholder="e.g. MATE ROV 2025">
+          </div>
+          <div class="form-group">
+            <label>Award / Rank</label>
+            <input type="text" id="p-award" placeholder="e.g. 1st Place, Innovation Award">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" id="p-github" placeholder="https://github.com/...">
+          </div>
+          <div class="form-group">
+            <label>Project Date</label>
+            <input type="date" id="p-date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Project Image</label>
+          <input type="file" id="p-image" accept="image/*">
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary" onclick="closeAdmin()">Cancel</button>
+          <button class="btn-primary" onclick="submitProject()">ADD PROJECT →</button>
+        </div>
+      </div>
+
+      <!-- EDIT PROJECT TAB -->
+      <div class="tab-panel" id="tab-edit-project">
+        <div class="alert" id="edit-project-alert"></div>
+        <div class="form-group">
+          <label>Select Project to Edit</label>
+          <select id="ep-select" onchange="loadProjectData()">
+            <option value="">— Choose a project —</option>
+          </select>
+        </div>
+        <div id="edit-project-form" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Project Title *</label>
+              <input type="text" id="ep-title">
+            </div>
+            <div class="form-group">
+              <label>Domain / Type</label>
+              <select id="ep-type">
+                <option>Industrial Robotics</option>
+                <option>Mobile Robotics</option>
+                <option>Drone Systems</option>
+                <option>Underwater Robotics</option>
+                <option>IoT & Mechatronics</option>
+                <option>Industry 4.0</option>
+                <option>Factory Automation</option>
+                <option>Mechatronics</option>
+                <option>General</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="ep-desc"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="ep-category">
+                <option value="team">Team Project</option>
+                <option value="individual">Individual Project</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="ep-status">
+                <option>In Progress</option>
+                <option>Completed</option>
+                <option>Planned</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Technologies (comma-separated)</label>
+            <input type="text" id="ep-tech">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Competition Name</label>
+              <input type="text" id="ep-competition">
+            </div>
+            <div class="form-group">
+              <label>Award / Rank</label>
+              <input type="text" id="ep-award">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>GitHub URL</label>
+            <input type="url" id="ep-github">
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="closeAdmin()">Cancel</button>
+            <button class="btn-primary" onclick="submitEditProject()">SAVE CHANGES →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EDIT MEMBER TAB -->
+      <div class="tab-panel" id="tab-edit-member">
+        <div class="alert" id="member-alert"></div>
+        <div class="form-group">
+          <label>Select Member</label>
+          <select id="m-select" onchange="loadMemberData()">
+            <option value="">— Choose a member —</option>
+          </select>
+        </div>
+        <div id="member-form" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" id="m-name">
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <input type="text" id="m-role">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Domain</label>
+            <input type="text" id="m-domain">
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="m-bio"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Portfolio URL</label>
+              <input type="url" id="m-portfolio">
+            </div>
+            <div class="form-group">
+              <label>LinkedIn URL</label>
+              <input type="url" id="m-linkedin">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Skills (comma-separated)</label>
+            <input type="text" id="m-skills">
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="closeAdmin()">Cancel</button>
+            <button class="btn-primary" onclick="submitMember()">SAVE CHANGES →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     DELETE CONFIRM MODAL
+══════════════════════════════════════════════ -->
+<div class="confirm-overlay" id="confirm-modal">
+  <div class="confirm-box">
+    <div class="confirm-title">⚠ CONFIRM DELETION</div>
+    <div class="confirm-msg" id="confirm-msg">
+      This action cannot be undone. The project will be permanently removed from the system.
+    </div>
+    <div class="confirm-actions">
+      <button class="btn-cancel-confirm" onclick="closeConfirm()">CANCEL</button>
+      <button class="btn-danger" id="confirm-delete-btn">DELETE →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+let allMembers = [];
+let allProjects = [];
+
+async function fetchAll() {
+  try {
+    const [mRes, pRes, sRes] = await Promise.all([
+      fetch('/api/members'), fetch('/api/projects'), fetch('/api/stats')
+    ]);
+    allMembers = await mRes.json();
+    allProjects = await pRes.json();
+    const stats = await sRes.json();
+    renderStats(stats);
+    renderMembers();
+    renderProjects('all');
+    renderCompetitions();
+    populateMemberSelect();
+  } catch (e) {
+    console.log('Running in static mode — backend not connected');
+  }
+}
+
+// ─── LOGO FALLBACK ────────────────────────────────────────────────────────────
+document.querySelectorAll('img').forEach(img => {
+  img.onerror = function() {
+    if (this.id === 'nav-logo-img') {
+      this.style.display = 'none';
+    } else if (this.id === 'hero-logo') {
+      this.parentElement.innerHTML = `
+        <div style="width:280px;height:280px;display:flex;align-items:center;justify-content:center;
+          font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--gold-bright);
+          border:2px solid var(--gold-dim);border-radius:50%;
+          box-shadow:0 0 60px rgba(212,160,23,0.4);">⬡</div>`;
+    }
+  };
+});
+
+// ─── STATS ────────────────────────────────────────────────────────────────────
+function renderStats(stats) {
+  const animate = (el, target) => {
+    let current = 0;
+    const step = Math.ceil(target / 30);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(interval);
+    }, 40);
+  };
+  document.getElementById('stat-members').textContent = stats.totalMembers;
+  animate(document.getElementById('stat-projects'), stats.totalProjects);
+  animate(document.getElementById('stat-team'), stats.teamProjects);
+  animate(document.getElementById('stat-competitions'), stats.competitions);
+  animate(document.getElementById('stat-awards'), stats.awards);
+}
+
+// ─── MEMBERS ──────────────────────────────────────────────────────────────────
+function renderMembers() {
+  const grid = document.getElementById('members-grid');
+  grid.innerHTML = allMembers.map(m => `
+    <div class="member-card">
+      <span class="member-icon">${m.icon || '🤖'}</span>
+      <div class="member-name">${m.name}</div>
+      <div class="member-role">${m.role}</div>
+      <div class="member-domain">${m.domain}</div>
+      <p class="member-bio">${m.bio}</p>
+      <div class="member-skills">
+        ${(m.skills || []).map(s => `<span class="skill-chip">${s}</span>`).join('')}
+      </div>
+      <div class="member-links">
+        ${m.portfolio ? `<a href="${m.portfolio}" target="_blank" class="member-link">PORTFOLIO →</a>` : ''}
+        ${m.linkedin ? `<a href="${m.linkedin}" target="_blank" class="member-link">LINKEDIN →</a>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── PROJECTS ─────────────────────────────────────────────────────────────────
+const PROJECT_ICONS = {
+  'Industrial Robotics': '⚙️',
+  'Mobile Robotics': '🤖',
+  'Drone Systems': '🚁',
+  'Underwater Robotics': '🌊',
+  'IoT & Mechatronics': '📡',
+  'Industry 4.0': '🏭',
+  'Factory Automation': '🔧',
+  'General': '💡'
+};
+
+function renderProjects(filter) {
+  const grid = document.getElementById('projects-grid');
+  let filtered = allProjects;
+  if (filter === 'team') filtered = allProjects.filter(p => p.category === 'team');
+  else if (filter === 'individual') filtered = allProjects.filter(p => p.category === 'individual');
+  else if (filter === 'completed') filtered = allProjects.filter(p => p.status === 'Completed');
+  else if (filter === 'progress') filtered = allProjects.filter(p => p.status === 'In Progress');
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="project-card">
+      <div class="project-img-placeholder">
+        ${p.image
+          ? `<img src="${p.image}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='${PROJECT_ICONS[p.type] || '💡'}';">`
+          : (PROJECT_ICONS[p.type] || '💡')}
+      </div>
+      <div class="project-body">
+        <div class="project-meta">
+          <span class="project-badge ${p.category === 'team' ? 'badge-team' : 'badge-individual'}">
+            ${p.category === 'team' ? '◈ TEAM' : '◇ SOLO'}
+          </span>
+          <span class="project-badge ${p.status === 'Completed' ? 'badge-completed' : 'badge-progress'}">
+            ${p.status === 'Completed' ? '✓ DONE' : '◉ ACTIVE'}
+          </span>
+          <span class="project-type">${p.type}</span>
+        </div>
+        <div class="project-title">${p.title}</div>
+        <p class="project-desc">${p.description}</p>
+        <div class="project-tech">
+          ${(p.tech || []).map(t => `<span class="tech-tag">${t}</span>`).join('')}
+        </div>
+        ${p.award ? `
+          <div class="project-award">
+            <span class="award-icon">🏆</span>
+            <span class="award-text">${p.competition} — ${p.award}</span>
+          </div>` : ''}
+        <div class="project-links">
+          ${p.github ? `<a href="${p.github}" target="_blank" class="project-link">GITHUB →</a>` : ''}
+          <span class="project-link" style="color:var(--gold-dim); cursor:default;">${p.date || ''}</span>
+        </div>
+        <div class="project-actions" ${!isLoggedIn() ? 'style="display:none"' : ''}>
+          <button class="action-btn edit" onclick="openEditProject('${p.id}')">✎ EDIT</button>
+          <button class="action-btn delete" onclick="confirmDelete('${p.id}', '${p.title.replace(/'/g,"\\'")}')">✕ DELETE</button>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p style="color:var(--white-dim); padding:2rem; font-family:var(--font-mono);">No projects found in this category.</p>';
+}
+
+function filterProjects(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(filter);
+}
+
+// ─── COMPETITIONS ─────────────────────────────────────────────────────────────
+function renderCompetitions() {
+  const list = document.getElementById('competitions-list');
+  const comps = allProjects.filter(p => p.competition);
+  if (!comps.length) {
+    list.innerHTML = '<div class="competition-row"><span style="color:var(--white-dim);font-family:var(--font-mono);">No competitions recorded yet.</span></div>';
+    return;
+  }
+  list.innerHTML = comps.map(p => `
+    <div class="competition-row">
+      <div class="comp-title">${p.competition}</div>
+      <div class="comp-project">${p.title}</div>
+      <div class="comp-award">${p.award ? '🏆 ' + p.award : '—'}</div>
+      <div class="comp-type">${p.type}</div>
+    </div>
+  `).join('');
+}
+
+// ─── ADMIN MODAL ──────────────────────────────────────────────────────────────
+function openAdmin() {
+  document.getElementById('admin-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin() {
+  document.getElementById('admin-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchTab(tab) {
+  const tabs = ['add-project', 'edit-project', 'edit-member'];
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', tabs[i] === tab);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+
+function showAlert(id, type, msg) {
+  const el = document.getElementById(id);
+  el.className = `alert ${type} show`;
+  el.textContent = msg;
+  setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+async function submitProject() {
+  const title = document.getElementById('p-title').value.trim();
+  const desc = document.getElementById('p-desc').value.trim();
+  if (!title || !desc) return showAlert('project-alert', 'error', 'Title and description are required.');
+
+  const fd = new FormData();
+  fd.append('title', title);
+  fd.append('description', desc);
+  fd.append('type', document.getElementById('p-type').value);
+  fd.append('category', document.getElementById('p-category').value);
+  fd.append('status', document.getElementById('p-status').value);
+  fd.append('tech', document.getElementById('p-tech').value);
+  fd.append('competition', document.getElementById('p-competition').value);
+  fd.append('award', document.getElementById('p-award').value);
+  fd.append('github', document.getElementById('p-github').value);
+  fd.append('date', document.getElementById('p-date').value);
+  const img = document.getElementById('p-image').files[0];
+  if (img) fd.append('image', img);
+
+  try {
+    const res = await fetch('/api/projects', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      allProjects.unshift(data.project);
+      renderProjects('all');
+      renderCompetitions();
+      showAlert('project-alert', 'success', `✓ Project "${data.project.title}" added successfully!`);
+      document.querySelectorAll('#tab-add-project input, #tab-add-project textarea').forEach(el => el.value = '');
+    }
+  } catch {
+    showAlert('project-alert', 'error', 'Backend not connected. Data saved locally.');
+    // fallback: add to local state
+    const fakeProj = { id: Date.now().toString(), title, description: desc,
+      type: document.getElementById('p-type').value,
+      category: document.getElementById('p-category').value,
+      status: document.getElementById('p-status').value,
+      tech: document.getElementById('p-tech').value.split(',').map(s=>s.trim()),
+      competition: document.getElementById('p-competition').value,
+      award: document.getElementById('p-award').value,
+      github: document.getElementById('p-github').value,
+      date: document.getElementById('p-date').value, image: ''};
+    allProjects.unshift(fakeProj);
+    renderProjects('all');
+    renderCompetitions();
+  }
+}
+
+function populateMemberSelect() {
+  const sel = document.getElementById('m-select');
+  sel.innerHTML = '<option value="">— Choose a member —</option>' +
+    allMembers.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+
+  // Also populate edit project select
+  const epSel = document.getElementById('ep-select');
+  if (epSel) {
+    epSel.innerHTML = '<option value="">— Choose a project —</option>' +
+      allProjects.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+  }
+}
+
+function loadMemberData() {
+  const id = document.getElementById('m-select').value;
+  const form = document.getElementById('member-form');
+  if (!id) { form.style.display = 'none'; return; }
+  const m = allMembers.find(x => x.id === id);
+  if (!m) return;
+  form.style.display = 'block';
+  document.getElementById('m-name').value = m.name;
+  document.getElementById('m-role').value = m.role;
+  document.getElementById('m-domain').value = m.domain;
+  document.getElementById('m-bio').value = m.bio;
+  document.getElementById('m-portfolio').value = m.portfolio || '';
+  document.getElementById('m-linkedin').value = m.linkedin || '';
+  document.getElementById('m-skills').value = (m.skills || []).join(', ');
+}
+
+async function submitMember() {
+  const id = document.getElementById('m-select').value;
+  if (!id) return;
+  const fd = new FormData();
+  fd.append('name', document.getElementById('m-name').value);
+  fd.append('role', document.getElementById('m-role').value);
+  fd.append('domain', document.getElementById('m-domain').value);
+  fd.append('bio', document.getElementById('m-bio').value);
+  fd.append('portfolio', document.getElementById('m-portfolio').value);
+  fd.append('linkedin', document.getElementById('m-linkedin').value);
+  fd.append('skills', document.getElementById('m-skills').value);
+
+  try {
+    const res = await fetch(`/api/members/${id}`, { method: 'PUT', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      const idx = allMembers.findIndex(m => m.id === id);
+      allMembers[idx] = { ...allMembers[idx], ...data.member };
+      renderMembers();
+      showAlert('member-alert', 'success', '✓ Member profile updated!');
+    }
+  } catch {
+    showAlert('member-alert', 'error', 'Backend not connected. Changes will not persist.');
+  }
+}
+
+// Close modal on overlay click
+document.getElementById('admin-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeAdmin();
+});
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '-50px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ─── ANIMATED CANVAS BACKGROUND ───────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], circuits = [], gears = [];
+  const GOLD = 'rgba(212,160,23,';
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Circuit nodes
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * 2000, y: Math.random() * 3000,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 2 + 0.5,
+      a: Math.random()
+    });
+  }
+
+  // Circuit paths
+  for (let i = 0; i < 30; i++) {
+    circuits.push({
+      x: Math.random() * 2000, y: Math.random() * 3000,
+      len: Math.random() * 150 + 50,
+      dir: Math.floor(Math.random() * 4),
+      progress: Math.random(),
+      speed: Math.random() * 0.003 + 0.001,
+      a: Math.random() * 0.5 + 0.1
+    });
+  }
+
+  // Gear/cog shapes
+  for (let i = 0; i < 6; i++) {
+    gears.push({
+      x: Math.random() * 2000, y: Math.random() * 3000,
+      r: Math.random() * 40 + 20,
+      rot: Math.random() * Math.PI * 2,
+      speed: (Math.random() - 0.5) * 0.005,
+      teeth: Math.floor(Math.random() * 6) + 6
+    });
+  }
+
+  // Drone paths
+  const drones = Array.from({ length: 3 }, () => ({
+    x: Math.random() * 2000, y: Math.random() * 1000,
+    vx: (Math.random() > 0.5 ? 1 : -1) * (Math.random() * 0.8 + 0.4),
+    vy: (Math.random() - 0.5) * 0.3
+  }));
+
+  function drawGear(x, y, r, rot, teeth) {
+    const toothH = r * 0.3, toothW = (Math.PI * 2) / teeth * 0.4;
+    ctx.beginPath();
+    for (let i = 0; i < teeth; i++) {
+      const a = (i / teeth) * Math.PI * 2 + rot;
+      const a2 = a + toothW;
+      ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      ctx.lineTo(x + Math.cos(a) * (r + toothH), y + Math.sin(a) * (r + toothH));
+      ctx.lineTo(x + Math.cos(a2) * (r + toothH), y + Math.sin(a2) * (r + toothH));
+      ctx.lineTo(x + Math.cos(a2) * r, y + Math.sin(a2) * r);
+    }
+    ctx.closePath();
+  }
+
+  function drawDrone(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Body
+    ctx.fillRect(-10, -5, 20, 10);
+    // Arms
+    [[-20,-20],[20,-20],[-20,20],[20,20]].forEach(([dx, dy]) => {
+      ctx.fillRect(Math.min(0,dx), Math.min(0,dy), Math.abs(dx), Math.abs(dy));
+    });
+    // Rotors (circles)
+    [[-20,-20],[20,-20],[-20,20],[20,20]].forEach(([dx,dy]) => {
+      ctx.beginPath(); ctx.arc(dx, dy, 8, 0, Math.PI*2); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Grid pattern
+    ctx.strokeStyle = GOLD + '0.06)';
+    ctx.lineWidth = 0.5;
+    const gridSize = 60;
+    for (let x = 0; x < W; x += gridSize) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += gridSize) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Gears
+    gears.forEach(g => {
+      g.rot += g.speed;
+      ctx.strokeStyle = GOLD + '0.15)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      drawGear(g.x % W, g.y % H, g.r, g.rot, g.teeth);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(g.x % W, g.y % H, g.r * 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // Circuit traces
+    circuits.forEach(c => {
+      c.progress += c.speed;
+      if (c.progress > 1) c.progress = 0;
+      const cx = c.x % W, cy = c.y % H;
+      let ex = cx, ey = cy;
+      if (c.dir === 0) ex = cx + c.len * c.progress;
+      else if (c.dir === 1) ex = cx - c.len * c.progress;
+      else if (c.dir === 2) ey = cy + c.len * c.progress;
+      else ey = cy - c.len * c.progress;
+
+      ctx.strokeStyle = GOLD + c.a + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      ctx.fillStyle = GOLD + (c.a * 2) + ')';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Particles (nodes)
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      ctx.fillStyle = GOLD + p.a + ')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Connect nearby particles
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120) {
+          ctx.strokeStyle = GOLD + (0.15 * (1 - dist/120)) + ')';
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Drones
+    drones.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < -50) d.x = W + 50;
+      if (d.x > W + 50) d.x = -50;
+      if (d.y < 0) d.y = H;
+      if (d.y > H) d.y = 0;
+
+      ctx.strokeStyle = GOLD + '0.2)';
+      ctx.fillStyle = GOLD + '0.2)';
+      ctx.lineWidth = 1;
+      drawDrone(d.x, d.y);
+
+      // Trail
+      ctx.strokeStyle = GOLD + '0.06)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - d.vx * 40, d.y - d.vy * 40);
+      ctx.stroke();
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// ─── EDIT PROJECT ─────────────────────────────────────────────────────────────
+function openEditProject(id) {
+  openAdmin();
+  switchTab('edit-project');
+  document.getElementById('ep-select').value = id;
+  loadProjectData();
+}
+
+function loadProjectData() {
+  const id = document.getElementById('ep-select').value;
+  const form = document.getElementById('edit-project-form');
+  if (!id) { form.style.display = 'none'; return; }
+  const p = allProjects.find(x => x.id === id);
+  if (!p) return;
+  form.style.display = 'block';
+  document.getElementById('ep-title').value = p.title;
+  document.getElementById('ep-desc').value = p.description;
+  document.getElementById('ep-type').value = p.type;
+  document.getElementById('ep-category').value = p.category;
+  document.getElementById('ep-status').value = p.status;
+  document.getElementById('ep-tech').value = (p.tech || []).join(', ');
+  document.getElementById('ep-competition').value = p.competition || '';
+  document.getElementById('ep-award').value = p.award || '';
+  document.getElementById('ep-github').value = p.github || '';
+}
+
+async function submitEditProject() {
+  const id = document.getElementById('ep-select').value;
+  if (!id) return;
+  const fd = new FormData();
+  fd.append('title', document.getElementById('ep-title').value);
+  fd.append('description', document.getElementById('ep-desc').value);
+  fd.append('type', document.getElementById('ep-type').value);
+  fd.append('category', document.getElementById('ep-category').value);
+  fd.append('status', document.getElementById('ep-status').value);
+  fd.append('tech', document.getElementById('ep-tech').value);
+  fd.append('competition', document.getElementById('ep-competition').value);
+  fd.append('award', document.getElementById('ep-award').value);
+  fd.append('github', document.getElementById('ep-github').value);
+
+  try {
+    const res = await fetch(`/api/projects/${id}`, { method: 'PUT', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      const idx = allProjects.findIndex(p => p.id === id);
+      allProjects[idx] = { ...allProjects[idx], ...data.project };
+      renderProjects('all'); renderCompetitions(); populateMemberSelect();
+      showAlert('edit-project-alert', 'success', `✓ Project updated successfully!`);
+    }
+  } catch {
+    // Local fallback
+    const idx = allProjects.findIndex(p => p.id === id);
+    if (idx >= 0) {
+      allProjects[idx] = {
+        ...allProjects[idx],
+        title: document.getElementById('ep-title').value,
+        description: document.getElementById('ep-desc').value,
+        type: document.getElementById('ep-type').value,
+        category: document.getElementById('ep-category').value,
+        status: document.getElementById('ep-status').value,
+        tech: document.getElementById('ep-tech').value.split(',').map(s=>s.trim()),
+        competition: document.getElementById('ep-competition').value,
+        award: document.getElementById('ep-award').value,
+        github: document.getElementById('ep-github').value,
+      };
+      renderProjects('all'); renderCompetitions(); populateMemberSelect();
+      showAlert('edit-project-alert', 'success', '✓ Project updated (local)!');
+    }
+  }
+}
+
+// ─── DELETE PROJECT ────────────────────────────────────────────────────────────
+let pendingDeleteId = null;
+
+function confirmDelete(id, title) {
+  pendingDeleteId = id;
+  document.getElementById('confirm-msg').textContent =
+    `You are about to permanently delete "${title}". This cannot be undone.`;
+  document.getElementById('confirm-modal').classList.add('open');
+  document.getElementById('confirm-delete-btn').onclick = executeDelete;
+}
+
+function closeConfirm() {
+  document.getElementById('confirm-modal').classList.remove('open');
+  pendingDeleteId = null;
+}
+
+async function executeDelete() {
+  const id = pendingDeleteId;
+  if (!id) return;
+  closeConfirm();
+  try {
+    await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+  } catch {}
+  // Always remove locally
+  allProjects = allProjects.filter(p => p.id !== id);
+  renderProjects('all'); renderCompetitions(); populateMemberSelect();
+  // Fetch updated stats
+  try {
+    const s = await fetch('/api/stats'); const stats = await s.json(); renderStats(stats);
+  } catch {}
+}
+
+// Close confirm on overlay click
+document.getElementById('confirm-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeConfirm();
+});
+
+// ─── AUTH GATE ────────────────────────────────────────────────────────────────
+const dm_user = (() => { try { return JSON.parse(sessionStorage.getItem('dm_user')); } catch { return null; } })();
+
+function checkAuth() {
+  const loginBtn = document.getElementById('nav-login-btn');
+  const userZone = document.getElementById('nav-user-zone');
+  const chip = document.getElementById('nav-user-chip');
+  if (dm_user) {
+    loginBtn.style.display = 'none';
+    userZone.style.display = 'flex';
+    chip.textContent = '◈ ' + (dm_user.username || dm_user.fullname || 'MEMBER').toUpperCase();
+  } else {
+    loginBtn.style.display = 'inline-block';
+    userZone.style.display = 'none';
+  }
+}
+
+// Override openAdmin to require login
+const _openAdmin = openAdmin;
+window.openAdmin = function() {
+  if (!dm_user) {
+    window.location.href = '/login.html';
+    return;
+  }
+  _openAdmin();
+};
+
+// Edit/delete buttons only visible when logged in
+function isLoggedIn() { return !!dm_user; }
+
+function doLogout() {
+  sessionStorage.removeItem('dm_user');
+  window.location.reload();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+checkAuth();
+fetchAll();
+</script>
+</body>
+</html>
